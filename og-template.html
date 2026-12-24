@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1200px; height: 630px; font-family: 'Segoe UI', Arial, sans-serif; }
+.og-image {
+    width: 1200px;
+    height: 630px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f1a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+.bg-circles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+.bg-circles div {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255,107,107,0.1), rgba(255,142,83,0.1));
+}
+.bg-circles div:nth-child(1) { width: 400px; height: 400px; top: -100px; left: -100px; }
+.bg-circles div:nth-child(2) { width: 300px; height: 300px; bottom: -100px; right: -100px; }
+.bg-circles div:nth-child(3) { width: 200px; height: 200px; top: 50%; right: 10%; }
+.content {
+    text-align: center;
+    z-index: 2;
+    color: white;
+}
+.logo {
+    font-size: 72px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53, #FFC107);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+}
+.tagline {
+    font-size: 36px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 15px;
+}
+.subtitle {
+    font-size: 24px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 30px;
+}
+.stats {
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+}
+.stat {
+    text-align: center;
+}
+.stat-num {
+    font-size: 48px;
+    font-weight: 700;
+    color: #FF6B6B;
+}
+.stat-label {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+}
+.badge {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 18px;
+}
+.domain {
+    position: absolute;
+    bottom: 30px;
+    font-size: 28px;
+    color: rgba(255,255,255,0.5);
+}
+</style>
+</head>
+<body>
+<div class="og-image">
+    <div class="bg-circles">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <div class="badge">🔥 FREE</div>
+    <div class="content">
+        <div class="logo">🔥 SPICYCAM</div>
+        <div class="tagline">Live Video Chat with Hot Girls</div>
+        <div class="subtitle">Indian Cam Girls Online 24/7</div>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-num">1000+</div>
+                <div class="stat-label">Models Online</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">24/7</div>
+                <div class="stat-label">Live Shows</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">FREE</div>
+                <div class="stat-label">Video Chat</div>
+            </div>
+        </div>
+    </div>
+    <div class="domain">spicycam.app</div>
+</div>
+</body>
+</html>
