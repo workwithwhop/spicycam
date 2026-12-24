@@ -241,6 +241,10 @@ body {
 .btn-open-chat { background: linear-gradient(135deg,#00a884,#008069); }
 .progress-border { position:absolute; left:0; bottom:0; width:100%; height:4px; background:linear-gradient(90deg,#00c853,#ffcc00,#ff0055); transition:width 1s linear; }
 
+/* ADSTERRA BANNER ADS */
+.ad-banner-container { padding:10px 15px; background:#f0f0f0; }
+.ad-banner { width:100%; max-width:300px; min-height:250px; margin:0 auto; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+
 /* FLOAT BUTTON */
 .fab {
     position: absolute;
@@ -541,8 +545,11 @@ body {
 
 <script>
 // ========== AD LINK CONFIG ==========
-// Yahan apna ad link daal do (direct link jo number submit pe open hogi)
-const AD_LINK = "https://example.com/your-ad-link";  // <-- CHANGE THIS TO YOUR AD LINK
+// ADSTERRA SMARTLINK - Direct Link
+const AD_LINK = "https://asiaso.org/4/641a15d9cf5494fb9792bf2337003e17";
+
+// ADSTERRA BANNER CONFIG
+const SHOW_BANNER_AFTER_PROFILES = 4; // Har 4 profiles ke baad banner dikhao
 
 // ========== BACK BUTTON TRAP ==========
 history.pushState({ page: "chat" }, "", "");
@@ -716,6 +723,28 @@ function renderProfileBatch() {
     const visibleProfiles = shuffle(allProfiles).slice(0, batchSize);
     chatList.innerHTML = "";
     visibleProfiles.forEach((profile, index) => {
+        // INSERT ADSTERRA BANNER AD AFTER EVERY 4 PROFILES
+        if (index > 0 && index % SHOW_BANNER_AFTER_PROFILES === 0) {
+            const adDiv = document.createElement("div");
+            adDiv.className = "ad-banner-container";
+            adDiv.innerHTML = `
+                <div class="ad-banner" id="adsterra-banner-${index}">
+                    <!-- ADSTERRA 300x250 BANNER -->
+                </div>`;
+            chatList.appendChild(adDiv);
+            
+            // Load Adsterra Banner Script
+            const adContainer = adDiv.querySelector('.ad-banner');
+            const script1 = document.createElement('script');
+            script1.innerHTML = `atOptions = {'key':'63e3ef08541b20f7815b367ae00bf5f6','format':'iframe','height':250,'width':300,'params':{}};`;
+            adContainer.appendChild(script1);
+            
+            const script2 = document.createElement('script');
+            script2.src = '//brijmohan.org/22/63e3ef08541b20f7815b367ae00bf5f6';
+            script2.setAttribute('data-cfasync', 'false');
+            adContainer.appendChild(script2);
+        }
+        
         const seconds = Math.floor(Math.random() * 8) + 8;
         const card = document.createElement("div");
         card.className = "chat";
