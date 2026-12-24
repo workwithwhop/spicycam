@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80">
+  <defs>
+    <linearGradient id="spicyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF6B6B"/>
+      <stop offset="50%" style="stop-color:#FF8E53"/>
+      <stop offset="100%" style="stop-color:#FFC107"/>
+    </linearGradient>
+    <linearGradient id="camGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FF4757"/>
+      <stop offset="100%" style="stop-color:#FF6B81"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Flame Icon -->
+  <g transform="translate(10, 8)">
+    <path d="M25 55 C10 45 5 30 15 15 C18 25 25 28 28 20 C35 30 40 25 38 15 C55 30 50 50 35 58 C30 60 25 58 25 55Z" 
+          fill="url(#spicyGrad)" filter="url(#glow)"/>
+    <ellipse cx="27" cy="48" rx="8" ry="10" fill="#FFE066" opacity="0.8"/>
+  </g>
+  
+  <!-- SPICY text -->
+  <text x="70" y="52" font-family="Arial Black, sans-serif" font-size="38" font-weight="900" fill="url(#spicyGrad)">SPICY</text>
+  
+  <!-- CAM text -->
+  <text x="185" y="52" font-family="Arial Black, sans-serif" font-size="38" font-weight="900" fill="#FFFFFF">CAM</text>
+  
+  <!-- Camera icon in 'a' -->
+  <circle cx="260" cy="40" r="12" fill="none" stroke="#FF6B6B" stroke-width="2"/>
+  <circle cx="260" cy="40" r="5" fill="#FF6B6B"/>
+  
+  <!-- .app badge -->
+  <rect x="275" y="28" rx="4" ry="4" width="22" height="16" fill="#FF4757"/>
+  <text x="286" y="40" font-family="Arial" font-size="8" font-weight="bold" fill="white" text-anchor="middle">.app</text>
+  
+  <!-- Tagline -->
+  <text x="150" y="72" font-family="Arial" font-size="10" fill="#888888" text-anchor="middle" letter-spacing="3">LIVE • HOT • CONNECT</text>
+</svg>

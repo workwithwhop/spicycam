@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpicyCam.app - Brand Guidelines</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f0f1a;
+            color: #fff;
+            line-height: 1.6;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 0;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-bottom: 3px solid #FF6B6B;
+        }
+        .header h1 {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FF6B6B, #FF8E53, #FFC107);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .header p { color: #888; margin-top: 10px; letter-spacing: 4px; font-size: 14px; }
+        
+        /* Section */
+        .section {
+            padding: 50px 0;
+            border-bottom: 1px solid #2a2a4a;
+        }
+        .section h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #FF8E53;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section h2::before {
+            content: "🔥";
+        }
+        
+        /* Logo Display */
+        .logo-box {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .logo-card {
+            background: #1a1a2e;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid #2a2a4a;
+        }
+        .logo-card.dark { background: #0a0a14; }
+        .logo-card.light { background: #ffffff; }
+        .logo-card img { max-width: 280px; height: auto; }
+        .logo-card p { margin-top: 15px; color: #666; font-size: 12px; }
+        
+        /* Color Palette */
+        .colors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .color-card {
+            border-radius: 16px;
+            overflow: hidden;
+            background: #1a1a2e;
+            border: 1px solid #2a2a4a;
+        }
+        .color-swatch {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .color-info {
+            padding: 15px;
+        }
+        .color-info h4 { font-size: 14px; margin-bottom: 5px; }
+        .color-info code {
+            background: #0f0f1a;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #FF8E53;
+        }
+        
+        /* Typography */
+        .typo-box {
+            background: #1a1a2e;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 1px solid #2a2a4a;
+        }
+        .typo-box h3 { color: #FF6B6B; margin-bottom: 15px; }
+        .font-display {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FF6B6B, #FFC107);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        /* Buttons */
+        .buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .btn {
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            color: white;
+            box-shadow: 0 4px 20px rgba(255, 107, 107, 0.4);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(255, 107, 107, 0.5); }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #FF6B6B;
+            color: #FF6B6B;
+        }
+        .btn-secondary:hover { background: #FF6B6B; color: white; }
+        .btn-dark {
+            background: #1a1a2e;
+            color: white;
+            border: 1px solid #2a2a4a;
+        }
+        
+        /* Icons */
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        .icon-item {
+            background: #1a1a2e;
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid #2a2a4a;
+        }
+        .icon-item span { font-size: 36px; }
+        .icon-item p { margin-top: 10px; font-size: 12px; color: #888; }
+        
+        /* Taglines */
+        .tagline-box {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 15px 0;
+            border-left: 4px solid #FF6B6B;
+        }
+        .tagline-box h4 { color: #FF8E53; margin-bottom: 10px; }
+        .tagline-box p { font-size: 24px; font-weight: 700; }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        .footer a { color: #FF6B6B; text-decoration: none; }
+        
+        /* Social Colors */
+        .social-grid { display: flex; gap: 15px; flex-wrap: wrap; }
+        .social-btn {
+            padding: 12px 25px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .social-btn.telegram { background: #0088cc; }
+        .social-btn.whatsapp { background: #25D366; }
+        .social-btn.instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .social-btn.twitter { background: #1DA1F2; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🔥 SPICYCAM.APP</h1>
+    <p>BRAND GUIDELINES 2024</p>
+</div>
+
+<div class="container">
+    
+    <!-- LOGO SECTION -->
+    <div class="section">
+        <h2>Logo</h2>
+        <div class="logo-box">
+            <div class="logo-card dark">
+                <img src="logo.svg" alt="SpicyCam Logo Dark">
+                <p>Primary Logo (Dark Background)</p>
+            </div>
+            <div class="logo-card light">
+                <img src="logo-dark.svg" alt="SpicyCam Logo Light" onerror="this.src='logo.svg'">
+                <p>Logo on Light Background</p>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; text-align: center;">
+            <h3 style="color: #888; margin-bottom: 20px;">Favicon / App Icon</h3>
+            <div style="display: inline-flex; gap: 20px; align-items: center;">
+                <div style="background: #1a1a2e; padding: 20px; border-radius: 16px;">
+                    <img src="favicon.svg" alt="Favicon" style="width: 64px; height: 64px;">
+                </div>
+                <div style="background: #1a1a2e; padding: 15px; border-radius: 12px;">
+                    <img src="favicon.svg" alt="Favicon" style="width: 48px; height: 48px;">
+                </div>
+                <div style="background: #1a1a2e; padding: 10px; border-radius: 8px;">
+                    <img src="favicon.svg" alt="Favicon" style="width: 32px; height: 32px;">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- COLOR PALETTE -->
+    <div class="section">
+        <h2>Color Palette</h2>
+        <div class="colors">
+            <div class="color-card">
+                <div class="color-swatch" style="background: linear-gradient(135deg, #FF6B6B, #FF8E53);">PRIMARY</div>
+                <div class="color-info">
+                    <h4>Spicy Gradient</h4>
+                    <code>#FF6B6B → #FF8E53</code>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #FF6B6B;">ACCENT 1</div>
+                <div class="color-info">
+                    <h4>Hot Coral</h4>
+                    <code>#FF6B6B</code>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #FF8E53;">ACCENT 2</div>
+                <div class="color-info">
+                    <h4>Flame Orange</h4>
+                    <code>#FF8E53</code>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #FFC107; color: #000;">HIGHLIGHT</div>
+                <div class="color-info">
+                    <h4>Golden Fire</h4>
+                    <code>#FFC107</code>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #1a1a2e;">DARK BG</div>
+                <div class="color-info">
+                    <h4>Night Blue</h4>
+                    <code>#1A1A2E</code>
+                </div>
+            </div>
+            <div class="color-card">
+                <div class="color-swatch" style="background: #0f0f1a;">DARKER BG</div>
+                <div class="color-info">
+                    <h4>Deep Black</h4>
+                    <code>#0F0F1A</code>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- TYPOGRAPHY -->
+    <div class="section">
+        <h2>Typography</h2>
+        <div class="typo-box">
+            <h3>Primary Font: Poppins</h3>
+            <div class="font-display">SPICYCAM</div>
+            <p style="font-weight: 400;">Regular 400 - Body text and descriptions</p>
+            <p style="font-weight: 600;">Semibold 600 - Subheadings and emphasis</p>
+            <p style="font-weight: 700;">Bold 700 - Headings and CTAs</p>
+            <p style="font-weight: 900;">Black 900 - Logo and hero text</p>
+        </div>
+    </div>
+    
+    <!-- BUTTONS -->
+    <div class="section">
+        <h2>Buttons</h2>
+        <div class="buttons">
+            <button class="btn btn-primary">📹 Start Video Call</button>
+            <button class="btn btn-primary">💬 Chat Now</button>
+            <button class="btn btn-secondary">View Profile</button>
+            <button class="btn btn-dark">Settings</button>
+        </div>
+    </div>
+    
+    <!-- TAGLINES -->
+    <div class="section">
+        <h2>Taglines</h2>
+        <div class="tagline-box">
+            <h4>Primary Tagline</h4>
+            <p>🔥 Live • Hot • Connect</p>
+        </div>
+        <div class="tagline-box">
+            <h4>Hindi Tagline</h4>
+            <p>📞 कॉल लगाओ, मस्ती बढ़ाओ! 😘</p>
+        </div>
+        <div class="tagline-box">
+            <h4>CTA Tagline</h4>
+            <p>💋 Real Girls, Real Conversations</p>
+        </div>
+        <div class="tagline-box">
+            <h4>Short Tagline</h4>
+            <p>🌶️ Get Spicy Tonight</p>
+        </div>
+    </div>
+    
+    <!-- ICONS -->
+    <div class="section">
+        <h2>Icon Style</h2>
+        <div class="icon-grid">
+            <div class="icon-item"><span>🔥</span><p>Fire/Hot</p></div>
+            <div class="icon-item"><span>📹</span><p>Video</p></div>
+            <div class="icon-item"><span>💬</span><p>Chat</p></div>
+            <div class="icon-item"><span>❤️</span><p>Like</p></div>
+            <div class="icon-item"><span>😘</span><p>Flirt</p></div>
+            <div class="icon-item"><span>💋</span><p>Kiss</p></div>
+            <div class="icon-item"><span>🌶️</span><p>Spicy</p></div>
+            <div class="icon-item"><span>⚡</span><p>Live</p></div>
+        </div>
+    </div>
+    
+    <!-- SOCIAL -->
+    <div class="section">
+        <h2>Social Media</h2>
+        <div class="social-grid">
+            <div class="social-btn telegram">📱 Telegram</div>
+            <div class="social-btn whatsapp">💬 WhatsApp</div>
+            <div class="social-btn instagram">📸 Instagram</div>
+            <div class="social-btn twitter">🐦 Twitter</div>
+        </div>
+        <div style="margin-top: 30px;">
+            <h4 style="color: #888; margin-bottom: 15px;">Social Handle</h4>
+            <p style="font-size: 24px; font-weight: 700; color: #FF6B6B;">@spicycamapp</p>
+        </div>
+    </div>
+    
+    <!-- BRAND VOICE -->
+    <div class="section">
+        <h2>Brand Voice</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+            <div class="typo-box">
+                <h3>✅ DO</h3>
+                <ul style="list-style: none; color: #aaa;">
+                    <li>• Be playful and flirty</li>
+                    <li>• Use emojis 🔥😘💋</li>
+                    <li>• Create urgency</li>
+                    <li>• Be confident</li>
+                    <li>• Keep it fun</li>
+                </ul>
+            </div>
+            <div class="typo-box">
+                <h3>❌ DON'T</h3>
+                <ul style="list-style: none; color: #aaa;">
+                    <li>• Be too formal</li>
+                    <li>• Use boring language</li>
+                    <li>• Be aggressive</li>
+                    <li>• Overpromise</li>
+                    <li>• Use explicit words</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>© 2024 <a href="https://spicycam.app">SpicyCam.app</a> — All Rights Reserved</p>
+    <p style="margin-top: 10px; font-size: 12px;">Brand Guidelines v1.0</p>
+</div>
+
+</body>
+</html>

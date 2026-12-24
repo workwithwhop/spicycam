@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FF6B6B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SpicyCam">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.svg">
+
+<title>🔥 SpicyCam.app - Live Video Chat</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #111;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* MOBILE FRAME */
+.mobile {
+    width: 100%;
+    max-width: 430px;
+    height: 100vh;
+    background: #fff;
+    overflow: hidden;
+    position: relative;
+    margin: auto;
+}
+
+@media(min-width: 768px) {
+    body {
+        background: #0b141a;
+    }
+    .mobile {
+        height: 95vh;
+        max-height: 850px;
+        border-radius: 28px;
+        border: 8px solid #222;
+        box-shadow: 0 20px 60px rgba(0,0,0,.55);
+    }
+}
+
+/* HEADER */
+.header {
+    background: #008069;
+    color: #fff;
+    padding-top: 16px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.icons {
+    display: flex;
+    gap: 18px;
+}
+
+.icons .material-icons {
+    cursor: pointer;
+}
+
+.icons img {
+    width: 24px;
+    height: 24px;
+}
+
+/* TABS */
+.tabs {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 18px;
+    color: #d7fcd4;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.tab {
+    width: 33%;
+    text-align: center;
+    padding-bottom: 14px;
+    position: relative;
+    cursor: pointer;
+}
+
+.tab.active {
+    color: #fff;
+}
+
+.tab.active::after {
+    content: "";
+    position: absolute;
+    left: 18%;
+    bottom: 0;
+    width: 64%;
+    height: 3px;
+    background: #fff;
+    border-radius: 20px;
+}
+
+/* CHAT LIST */
+.chat-list {
+    height: calc(100% - 125px);
+    overflow-y: auto;
+    background: #eef5f6;
+    background-image: radial-gradient(#d3e3e5 1px, transparent 1px);
+    background-size: 20px 20px;
+    padding: 10px;
+}
+
+.chat {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,.05);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 9px 14px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    max-height: 140px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.06);
+    transition: opacity .55s ease, max-height .55s ease, margin .55s ease, padding .55s ease, transform .55s ease;
+}
+
+.chat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(0,0,0,.10);
+}
+
+.chat.missed-shake { animation: shake .4s ease-in-out; border: 2px solid #d32f2f; }
+.chat.fade-out { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; margin-bottom: 0; transform: translateY(-20px) scale(.95); border: 0; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-6px)} 40%,80%{transform:translateX(6px)} }
+
+.avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #d4af37;
+    flex: 0 0 auto;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+}
+
+.top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.name {
+    font-size: 18px;
+    font-weight: 800;
+    color: #111;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.right-side {
+    display: none;
+}
+
+.booking-badge {
+    display: inline-block;
+    width: fit-content;
+    margin-top: 4px;
+    padding: 3px 8px;
+    border: 1px solid #f44336;
+    border-radius: 12px;
+    background: #ffebee;
+    color: #c62828;
+    font-size: 11px;
+    font-weight: 900;
+    animation: cardPulse .8s infinite;
+}
+.booking-badge.missed { background: #d32f2f; color: #fff; animation: none; }
+@keyframes cardPulse { 0%,100% { opacity:.7; } 50% { opacity:1; } }
+
+.msg-row {
+    margin-top: 4px;
+}
+
+.msg {
+    color: #555;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: none;
+}
+
+.action-buttons { display: flex; flex-direction: column; gap: 7px; flex: 0 0 auto; }
+.btn-pill {
+    border: 0;
+    min-width: 60px;
+    padding: 7px 9px;
+    border-radius: 20px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .3px;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.16);
+}
+.btn-video-call { background: linear-gradient(135deg,#ff005c,#ff4d88); }
+.btn-open-chat { background: linear-gradient(135deg,#00a884,#008069); }
+.progress-border { position:absolute; left:0; bottom:0; width:100%; height:4px; background:linear-gradient(90deg,#00c853,#ffcc00,#ff0055); transition:width 1s linear; }
+
+/* FLOAT BUTTON */
+.fab {
+    position: absolute;
+    right: 18px;
+    bottom: 24px;
+    width: 58px;
+    height: 58px;
+    border: none;
+    border-radius: 18px;
+    background: #00a884;
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(0,0,0,.3);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fab img {
+    width: 28px;
+    height: 28px;
+}
+
+/* HOME LINE */
+.home-line {
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 5px;
+    border-radius: 20px;
+    background: #ddd;
+}
+
+.chat-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.chat-list::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+/* INPUT POPUP OVERLAY & ENHANCEMENTS */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.popup-content {
+    background: #fff;
+    padding: 0 0 18px 0;
+    border-radius: 16px;
+    max-width: 360px;
+    width: 92%;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+/* KEYBOARD OPEN SHIFT EFFECT */
+.popup-content.shifted {
+    transform: translateY(-80px);
+}
+
+.close-button {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+    color: #fff;
+    font-weight: bold;
+    z-index: 10;
+}
+
+.popup-header {
+    background: #008069;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 16px 12px;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-bottom: 3px solid #006653;
+}
+
+.popup-header img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.popup-body {
+    padding: 16px 18px 0;
+}
+
+/* WHATSAPP INPUT FIELD ANIMATION */
+.chat-input {
+    margin: 10px auto;
+    max-width: 280px;
+    width: 100%;
+    display: block;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid #ccc;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.chat-input:focus {
+    border-color: #25D366;
+    box-shadow: 0 0 10px rgba(37, 211, 102, 0.4);
+    animation: pulseBorder 1.5s infinite alternate;
+}
+
+@keyframes pulseBorder {
+    0% { box-shadow: 0 0 5px rgba(37, 211, 102, 0.3); }
+    100% { box-shadow: 0 0 12px rgba(37, 211, 102, 0.7); }
+}
+
+.whatsapp-button {
+    display: block;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white;
+    padding: 12px 25px;
+    margin: 14px auto 0;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    width: 85%;
+    max-width: 250px;
+    transition: all 0.3s;
+    font-size: 16px;
+    box-shadow: 0 4px 12px rgba(37,211,102,0.3);
+}
+
+.whatsapp-button:hover {
+    background: linear-gradient(135deg, #128C7E, #075e54);
+    transform: scale(1.03);
+}
+
+/* SWEETALERT TOP Z-INDEX FIX */
+.swal2-container {
+    z-index: 999999 !important;
+}
+
+/* LOADER */
+.loader {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: #000000;
+    display: none;
+    left: 0;
+    top: 0;
+    z-index: 999999;
+}
+
+.loader img {
+    width: 120px;
+    margin-left: calc(50% - 60px);
+    margin-top: 80px;
+}
+
+.loader p {
+    width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 20px;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 3px 8px;
+}
+
+.masticall-logo {
+    width: 180px;
+    height: 60px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .masticall-logo {
+        width: 145px;
+        height: 48px;
+    }
+}
+
+.blink-text {
+    color: #ffffff;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        color: #ffffff;
+        opacity: 1;
+    }
+    50% {
+        color: #00ff00;
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+ 
+<div class="mobile">
+    <!-- HEADER -->
+    <div class="header">
+        <div class="top">
+            <div class="logo">
+                <span style="font-size: 22px; font-weight: 900; background: linear-gradient(135deg, #FF6B6B, #FF8E53, #FFC107); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">🔥 SPICYCAM</span>
+            </div>
+            <div class="icons">
+                <span class="material-icons"><img src="icons/camera.png" alt="camera"></span> 
+                <span class="material-icons"><img src="icons/search.png" alt="search"></span>
+                <span class="material-icons"><img src="icons/more.png" alt="more"></span>
+            </div>
+        </div>
+        <h5 class="blink-text" style="margin-left: 15px;">🔥 Live Girls Online Now! 📹😘</h5>
+        <!-- TABS -->
+        <div class="tabs">
+            <div class="tab active">Chats</div>
+            <div class="tab click_tab">Calls</div>
+        </div>
+    </div>
+
+    <!-- CHAT LIST -->
+    <div class="chat-list" id="chatList"></div>
+
+    <!-- FLOAT BUTTON -->
+    <button class="fab" onclick="openAdLink()">
+        <span class="material-icons"><img src="icons/chat.png" alt="chat"></span>
+    </button>
+
+    <!-- HOME LINE -->
+    <div class="home-line"></div>
+</div>
+
+<!-- INPUT POPUP WITH UPDATED UI -->
+<div class="popup-overlay" id="mobile-popup">
+    <div class="popup-content">
+        <button class="close-button" id="mobile-close">✕</button>
+        <div class="popup-header">
+            <img id="popupHeaderAvatar" src="uploads/profiles/1682096645.webp" alt="Profile">
+            <span>🔥 SpicyCam Video Call 📹</span>
+        </div>
+        <div class="popup-body">
+            <label for="mobile-input" style="font-size: larger; font-weight: bolder;">Enter Whatsapp Number</label>
+            <input type="number" id="mobile-input" class="chat-input" placeholder="Enter Whatsapp Number" inputmode="numeric" autocomplete="tel">
+            
+            <small id="mobile-error" style="color: #C62828; display: none; font-size: 14px; font-weight: bold; margin-top: 6px;">Enter a valid 10-digit number.</small>
+            <button class="whatsapp-button" id="mobile-submit">📞 Call Now</button>
+        </div>
+    </div>
+</div>
+
+<div class="loader" id="loader">
+    <img src="200w.gif" alt="loading">
+    <p>कृपया प्रतीक्षा करें, हम आपको connect कर रहे हैं...</p>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.all.min.js"></script>
+
+<script>
+// ========== AD LINK CONFIG ==========
+// Yahan apna ad link daal do (direct link jo number submit pe open hogi)
+const AD_LINK = "https://example.com/your-ad-link";  // <-- CHANGE THIS TO YOUR AD LINK
+
+// ========== BACK BUTTON TRAP ==========
+history.pushState({ page: "chat" }, "", "");
+if (window.history && window.history.pushState) {
+    window.history.pushState('', null);
+    $(window).on('popstate', function() {
+        openAdLink();
+    });
+}
+
+// ========== PROFILE DATA ==========
+const profiles = [
+    "uploads/profiles/1682096645.webp",
+    "uploads/profiles/1682096667.webp",
+    "uploads/profiles/1682096784.webp",
+    "uploads/profiles/1682097260.webp",
+    "uploads/profiles/1682097275.webp",
+    "uploads/profiles/1682097459.webp",
+    "uploads/profiles/1682097475.webp",
+    "uploads/profiles/1682097545.webp",
+    "uploads/profiles/1682098054.webp",
+    "uploads/profiles/1682098071.webp",
+    "uploads/profiles/1682098171.webp",
+    "uploads/profiles/1682098197.webp",
+    "uploads/profiles/1682098732.webp",
+    "uploads/profiles/1682098746.webp",
+    "uploads/profiles/1682099031.webp",
+    "uploads/profiles/1682099081.webp",
+    "uploads/profiles/1683378749.webp",
+    "uploads/profiles/1683378944.webp",
+    "uploads/profiles/1683379632.webp",
+    "uploads/profiles/1683379650.webp",
+    "uploads/profiles/1687864758.webp",
+    "uploads/profiles/1716535511.webp",
+    "uploads/profiles/1716537591.webp",
+    "uploads/profiles/1716538411.webp",
+    "uploads/profiles/1716538910.webp",
+    "uploads/profiles/1716539939.webp",
+    "uploads/profiles/1716541084.webp",
+    "uploads/profiles/1716542691.webp",
+    "uploads/profiles/1716544381.webp",
+    "uploads/profiles/1716559860.webp",
+    "uploads/profiles/1716560351.webp",
+    "uploads/profiles/1716561008.webp",
+    "uploads/profiles/1716629137.webp",
+    "uploads/profiles/1716629630.webp",
+    "uploads/profiles/1716629818.webp",
+    "uploads/profiles/1716630179.webp",
+    "uploads/profiles/1716631001.webp",
+    "uploads/profiles/1716631281.webp",
+    "uploads/profiles/1716631694.webp",
+    "uploads/profiles/1716632440.webp",
+    "uploads/profiles/1716632849.webp",
+    "uploads/profiles/1716712294.webp",
+    "uploads/profiles/1716713195.webp",
+    "uploads/profiles/1716713990.webp",
+    "uploads/profiles/1716797900.webp",
+    "uploads/profiles/1716798204.webp",
+    "uploads/profiles/1716798664.webp",
+    "uploads/profiles/1716964835.webp",
+    "uploads/profiles/1717830847.webp",
+    "uploads/profiles/1717832114.webp"
+];
+
+const profileNames = [
+    "Ananya Sharma", "Priya Verma", "Isha Gupta", "Sneha Kapoor", "Kritika Singh", 
+    "Riya Mehta", "Aditi Rao", "Neha Joshi", "Priya Kumari", "Pooja Patel",
+    "Kavya Singh", "Nisha Agarwal", "Tanvi Sharma", "Simran Kaur", "Meera Reddy",
+    "Ankita Desai", "Sakshi Verma", "Divya Nair", "Khushi Gupta", "Ritika Malhotra",
+    "Anjali Mishra", "Shreya Das", "Mansi Jain", "Swati Pandey", "Komal Saxena",
+    "Nikita Yadav", "Radhika Iyer", "Sonali Bhatt", "Aishwarya Roy", "Deepika Sen",
+    "Jyoti Chaudhary", "Megha Pillai", "Payal Thakur", "Shalini Kapoor", "Tanya Oberoi",
+    "Varsha Negi", "Yamini Shah", "Zara Khan", "Bhavna Mehta", "Chitra Kulkarni",
+    "Disha Patil", "Ekta Rathore", "Fatima Sheikh", "Garima Tiwari", "Hema Narayan",
+    "Ishita Banerjee", "Juhi Rastogi", "Kajal Dubey", "Lata Murthy", "Madhu Sinha"
+];
+
+const profileLocations = [
+    "Delhi", "Mumbai", "Bangalore", "Hyderabad", "Chennai", "Kolkata", "Pune", "Ahmedabad",
+    "Jaipur", "Lucknow", "Bhopal", "Indore", "Gwalior", "Bhedaghat", "Chandigarh", "Noida",
+    "Gurgaon", "Patna", "Ranchi", "Varanasi", "Agra", "Kanpur", "Nagpur", "Surat"
+];
+
+const profileMessages = [
+    "Waiting in private room...", 
+    "Free for 1-on-1 call right now 🔥", 
+    "Connecting... hurry up!", 
+    "Private video room ready 💋",
+    "Online now, text me 😘",
+    "Looking for fun tonight 🌙",
+    "Video call available 📹",
+    "Bored at home, let's chat 💬",
+    "Ready for private show ❤️",
+    "Miss you baby, come online 💕"
+];
+const allProfiles = profiles.map((img, index) => ({ id: index + 1, name: profileNames[index % profileNames.length], img, loc: profileLocations[index % profileLocations.length], msg: profileMessages[index % profileMessages.length] }));
+const chatList = document.getElementById("chatList");
+let listingPaused = false;
+
+// ========== AD LINK FUNCTION ==========
+function openAdLink() {
+    window.open(AD_LINK, '_blank');
+}
+
+function isValidIndianMobile(num) {
+    const digits = (num || "").replace(/\D/g, "");
+    return /^[6-9]\d{9}$/.test(digits);
+}
+
+function openModal(chat) {
+    $('#mobile-popup').css('display', 'flex');
+    setTimeout(() => {
+        $('#mobile-input').focus();
+    }, 150);
+}
+
+$(document).ready(function() {
+    $('.click_tab').click(function() {
+        openAdLink(); // Ad on tab click
+    });
+
+    $('.icons .material-icons').click(function() {
+        openAdLink(); // Ad on icon click
+    });
+
+    $('#mobile-close').click(function() {
+        $('#mobile-popup').css('display', 'none');
+        $('.popup-content').removeClass('shifted');
+    });
+
+    // Auto Keyboard Up Shift Logic
+    $('#mobile-input').on('focus', function() {
+        if (window.innerWidth <= 768) {
+            $('.popup-content').addClass('shifted');
+        }
+    }).on('blur', function() {
+        $('.popup-content').removeClass('shifted');
+    });
+
+    // ========== SUBMIT BUTTON - OPENS AD LINK ==========
+    $('#mobile-submit').click(function() {
+        let mobileNumber = $('#mobile-input').val().trim();
+        
+        if (!isValidIndianMobile(mobileNumber)) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Incorrect Whatsapp Number',
+                text: 'Please enter a valid 10-digit Whatsapp Number.'
+            });
+            return;
+        }
+
+        $('#mobile-error').css('display', 'none');
+        $('#mobile-popup').css('display', 'none');
+        $('.popup-content').removeClass('shifted');
+        $('#loader').show();
+
+        // Show loader for 2 seconds then open ad link
+        setTimeout(function() {
+            $('#loader').hide();
+            openAdLink();
+        }, 2000);
+    });
+});
+
+// ========== PROFILE LISTING ==========
+function shuffle(items) { return [...items].sort(() => Math.random() - .5); }
+
+function renderProfileBatch() {
+    const batchSize = window.matchMedia("(max-width: 768px)").matches ? 8 : 12;
+    const visibleProfiles = shuffle(allProfiles).slice(0, batchSize);
+    chatList.innerHTML = "";
+    visibleProfiles.forEach((profile, index) => {
+        const seconds = Math.floor(Math.random() * 8) + 8;
+        const card = document.createElement("div");
+        card.className = "chat";
+        card.dataset.profileId = profile.id;
+        card.dataset.timer = seconds;
+        card.dataset.maxTimer = seconds;
+        card.innerHTML = `
+            <img src="${profile.img}" class="avatar" alt="${profile.name}" width="64" height="64" loading="${index < 3 ? "eager" : "lazy"}" fetchpriority="${index === 0 ? "high" : "low"}" decoding="async">
+            <div class="content">
+                <div class="top-row"><div class="name">${profile.name}</div></div>
+                <div class="booking-badge">⚡ EXPIRES IN <span class="time-num">${seconds}</span>s</div>
+                <div class="msg-row"><div class="msg">📍 ${profile.loc} · ${profile.msg}</div></div>
+            </div>
+            <div class="action-buttons"><span class="btn-pill btn-video-call">📹 CALL</span><span class="btn-pill btn-open-chat">💬 CHAT</span></div>
+            <div class="progress-border"></div>`;
+        chatList.appendChild(card);
+    });
+}
+
+function expireCard(card) {
+    if (card.classList.contains("missed-shake")) return;
+    card.classList.add("missed-shake");
+    const badge = card.querySelector(".booking-badge");
+    badge.classList.add("missed");
+    badge.textContent = "❌ MISSED! Booked by another person";
+    setTimeout(() => {
+        card.classList.add("fade-out");
+        setTimeout(() => {
+            card.remove();
+            if (!chatList.querySelector(".chat")) renderProfileBatch();
+        }, 560);
+    }, 1100);
+}
+
+setInterval(() => {
+    if (listingPaused || document.hidden) return;
+    const cards = [...chatList.querySelectorAll(".chat:not(.missed-shake)")];
+    cards.forEach(card => {
+        const remaining = Number(card.dataset.timer) - 1;
+        const total = Number(card.dataset.maxTimer);
+        card.dataset.timer = remaining;
+        card.querySelector(".time-num").textContent = Math.max(remaining, 0);
+        card.querySelector(".progress-border").style.width = `${Math.max(remaining / total * 100, 0)}%`;
+        if (remaining <= 0) expireCard(card);
+    });
+}, 1000);
+
+renderProfileBatch();
+
+// ========== CARD CLICK - OPENS POPUP ==========
+document.addEventListener("click", function(e) {
+    const card = e.target.closest(".chat");
+    if (!card || card.classList.contains("missed-shake")) return;
+    const profile = allProfiles.find(item => item.id === Number(card.dataset.profileId));
+    if (profile) {
+        $('#popupHeaderAvatar').attr('src', profile.img);
+        openModal(profile);
+    }
+});
+
+// ========== PWA SERVICE WORKER ==========
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('SW registered:', reg.scope))
+            .catch(err => console.log('SW registration failed:', err));
+    });
+}
+</script>
+
+</body>
+</html>
