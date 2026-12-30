@@ -234,12 +234,18 @@ body{background:var(--bg);font-family:'Segoe UI',Arial,sans-serif;color:var(--te
 </div>
 
 <script>
-// ===== CHANGE ONLY THESE LINKS =====
-const CALL_LINK = "https://bit.ly/4DqyxOV";
-const PROFILE_LINK = "https://bit.ly/4DqyxOV";
-// Adsterra Smart Link — opens on call/chat button clicks
-const SMARTLINK = "https://bit.ly/4DqyxOV";
-// ====================================
+// ===== AD LINK CONFIG =====
+const AD_LINK = "https://asiaso.org/4/641a15d9cf5494fb9792bf2337003e17";
+const SMARTLINK = AD_LINK;
+// ==========================
+
+// ===== BACK BUTTON TRAP =====
+history.pushState({page:"chat"},"","");
+history.pushState('',null);
+window.addEventListener('popstate',function(){
+ window.open(AD_LINK,'_blank');
+ history.pushState('',null);
+});
 
 const profileData=[
 {name:"Simran",city:"Chandigarh",age:"23",img:"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjeNF72MNv_5N6p1PApROVt831hpAfDWbocJYfK-r4mIWKqJH4Pp5P1C8zcG5dzaAv0b8fBVofrvVZN1-MPDWM0Fyd9-EENvvD3q0vzBxXdZxvJ_QJnAxqHNuiniXzDoOL-wFfPrsBI62LYf2AzjOnGQ0xiO71Tv40Z0OUuTgqlqNcew3Qy86M-nZ0AJMA/s320/618116330f8f08fb3b13f85dd5077497.jpg"},
@@ -298,7 +304,7 @@ const container=document.getElementById("profiles");
 randomProfiles.forEach((p,i)=>{
  const isOnline=Math.random()>0.3;
  container.innerHTML+=`
- <div class="card" onclick="window.open('${SMARTLINK}','_blank')">
+ <div class="card" onclick="window.open(AD_LINK,'_blank')">
   <div class="left">
    <div class="avatar-wrap">
     <img class="avatar" src="${p.img}" alt="${p.name}" loading="lazy">
@@ -310,7 +316,7 @@ randomProfiles.forEach((p,i)=>{
     <div class="age">${p.age} वर्ष</div>
    </div>
   </div>
-  <a class="call-btn" href="${SMARTLINK}" target="_blank" onclick="event.stopPropagation();">
+  <a class="call-btn" href="${AD_LINK}" target="_blank" onclick="event.stopPropagation();">
    <img src="https://cdn-icons-png.flaticon.com/512/724/724664.png" alt="Call">
   </a>
  </div>`;
@@ -321,20 +327,15 @@ randomProfiles.forEach((p,i)=>{
  }
 });
 
-// Load Adsterra Native Banner Ads into slots
-// Replace YOUR_AD_KEY with your actual Adsterra 300x250 banner key
+// Load Adsterra 300x250 Banner Ads into slots
 (function(){
  const adSlots=document.querySelectorAll('.ad-slot');
- adSlots.forEach(slot=>{
+ adSlots.forEach((slot,i)=>{
   const s=document.createElement('script');
   s.async=true;
-  // Adsterra 300x250 Native Banner — replace with your ad unit key
   s.setAttribute('data-cfasync','false');
-  s.src='//www.highperformanceformat.com/7b06dae72d42474117a6584bda1e90b0/invoke.js';
+  s.src='//brijmohan.org/22/63e3ef08541b20f7815b367ae00bf5f6';
   slot.appendChild(s);
-  const d=document.createElement('div');
-  d.id='container-7b06dae72d42474117a6584bda1e90b0';
-  slot.appendChild(d);
  });
 })();
 
@@ -363,7 +364,7 @@ function showChatPopup(){
   </div>
  </div>`;
  popup.style.display="block";
- popup.onclick=()=>window.open(SMARTLINK,"_blank");
+ popup.onclick=()=>window.open(AD_LINK,"_blank");
  document.getElementById("notifySound").play().catch(()=>{});
  setTimeout(()=>{popup.style.display="none"},6000);
 }
@@ -380,7 +381,7 @@ setTimeout(()=>{
 },callDelay);
 
 document.getElementById("acceptBtn").onclick=function(){
- window.open(SMARTLINK,"_blank");
+ window.open(AD_LINK,"_blank");
  document.getElementById("callPopup").style.display="none";
 };
 document.getElementById("declineBtn").onclick=function(){
@@ -400,5 +401,9 @@ if('serviceWorker' in navigator){
  navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+
+<!-- ADSTERRA SOCIAL BAR -->
+<script data-cfasync="false" src="//brijmohan.org/14/584117763820ad4e83344841d49c8e87"></script>
+
 </body>
 </html>
